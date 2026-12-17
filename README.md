@@ -17,6 +17,7 @@ date.tithi_name # => "Aṣṭamī"
 date.weekday    # => :thursday
 
 date.to_s(script: :devanagari) # => "ने.सं. ११४७ थिंला थ्व अष्टमी"
+date.to_s(script: :ranjana)    # => "𑐣𑐾.𑐳𑑄 𑑑𑑑𑑔𑑗 𑐠𑐶𑑄𑐮𑐵 𑐠𑑂𑐰𑑅 𑐀𑐲𑑂𑐚𑐩𑐷"
 ```
 
 `NepalSambat::Date.new(Date.new(2026, 12, 17))` does the same conversion. A clock time does not change the result: the tithi is the one in force at local sunrise on that civil day.
@@ -70,7 +71,9 @@ NepalSambat::Date.from_parts(year: 1147, month: 2, paksha: :thwa, tithi: 8)
 
 ## Format
 
-`format` replaces these tokens: `%Y` year, `%m` month number, `%M` month name, `%N` Devanagari month, `%p` paksha, `%P` Devanagari paksha, `%t` tithi number, `%T` tithi name, `%D` Devanagari tithi, `%w` weekday, `%%` a percent sign.
+`format` replaces these tokens: `%Y` year, `%m` month number, `%M` month name, `%N` Devanagari month, `%R` Newa month, `%p` paksha, `%P` Devanagari paksha, `%r` Newa paksha, `%t` tithi number, `%T` tithi name, `%D` Devanagari tithi, `%S` Newa tithi, `%w` weekday, `%%` a percent sign.
+
+`script: :ranjana` returns Unicode Newa (Prachalit), the encoded Newar script. Month names and the paksha names Thwa and Gā follow the Nepal Sambat spellings, so Thwa and Gā keep the visarga. A Newa font, such as Noto Sans Newa, draws these characters. [Ranjana Lipi Regular](https://nepalifonts.net/fonts/ranjana-lipi-regular) is a separate display font: its Ranjana glyphs are assigned to Latin keys.
 
 ## Anchors
 
@@ -100,11 +103,11 @@ python3 -m unittest discover -s python
 Publishing uses Bundler's gem tasks. There is no project-specific release script.
 
 ```bash
-bundle exec rake build     # pkg/nepal_sambat-0.1.0.gem
+bundle exec rake build     # pkg/nepal_sambat-0.1.1.gem
 bundle exec rake install   # build and install into the local Ruby
-bundle exec rake release   # tag v0.1.0, push the branch and tag, push the gem
+bundle exec rake release   # tag v0.1.1, push the branch and tag, push the gem
 ```
 
 `rake release` refuses a dirty tree, and it needs a git remote plus a RubyGems login (`gem signin`). The gemspec requires multi-factor authentication on the account that pushes. Bump `NepalSambat::VERSION` before each release. RubyGems will not replace a version that was already pushed.
 
-Ruby 3.2 or newer. Solar Nepal Sambat, the fixed-length administrative calendar, is not implemented. Names are returned in Roman transliteration and Devanagari. Newar script (Ranjana) is not implemented.
+Ruby 3.2 or newer. Solar Nepal Sambat, the fixed-length administrative calendar, is not implemented. Names are returned in Roman transliteration, Devanagari, and Newa.

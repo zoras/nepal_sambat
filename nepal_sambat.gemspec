@@ -13,6 +13,8 @@ Gem::Specification.new do |spec|
   spec.homepage = "https://github.com/zoras/nepal_sambat"
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/zoras/nepal_sambat"
+  spec.metadata["changelog_uri"] = "https://github.com/zoras/nepal_sambat/releases"
+  spec.metadata["documentation_uri"] = "https://github.com/zoras/nepal_sambat#readme"
   spec.metadata["bug_tracker_uri"] = "https://github.com/zoras/nepal_sambat/issues"
   spec.metadata["rubygems_mfa_required"] = "true"
   spec.files = Dir["lib/**/*.rb", "exe/*", "LICENSE", "README.md", "docs/formulas.md", "docs/comparison.md"]

@@ -31,8 +31,15 @@ module NepalSambat
 
       assert_equal "NS 1147 Thinlā Thwa Aṣṭamī", date.to_s
       assert_equal "ने.सं. ११४७ थिंला थ्व अष्टमी", date.to_s(script: :devanagari)
+      assert_equal "𑐣𑐾.𑐳𑑄 𑑑𑑑𑑔𑑗 𑐠𑐶𑑄𑐮𑐵 𑐠𑑂𑐰𑑅 𑐀𑐲𑑂𑐚𑐩𑐷", date.to_s(script: :ranjana)
       assert_equal "1147 Thinlā Thwa Aṣṭamī", date.format("%Y %M %p %T")
+      assert_equal "𑐠𑐶𑑄𑐮𑐵 𑐠𑑂𑐰𑑅 𑐀𑐲𑑂𑐚𑐩𑐷", date.format("%R %r %S")
       assert_equal "थिंला", date.month_name_devanagari
+      assert_equal "𑐠𑐶𑑄𑐮𑐵", date.month_name_ranjana
+      assert_equal "𑐀𑐣𑐮𑐵", ns(2026, 5, 17).month_name_ranjana
+      assert_equal "𑐥𑑂𑐰𑑃𑐴𑐾𑐮𑐵-𑐳𑐶𑐮𑐵", ns(1983, 1, 20).month_name_ranjana
+      assert_equal "𑐳𑐶𑐮𑐵", ns(1983, 1, 20).skipped_month_name(script: :ranjana)
+      assert_raises(ArgumentError) { date.to_s(script: :newar) }
       assert_equal :thursday, date.weekday
       assert_equal ::Date.new(2026, 12, 17), date.to_gregorian
       refute date.repeated?

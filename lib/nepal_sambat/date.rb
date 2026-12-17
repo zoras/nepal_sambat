@@ -71,60 +71,62 @@ module NepalSambat
     def repeated? = tithi_type == 8
     def skipped? = tithi_type == 9
 
-    def month_name
-      return Names::ANALA_ROMAN if anala?
-      return "#{Names.roman_month(month)}-#{Names.roman_month(skipped_month)}" if nhanla?
+    def month_name(script: :roman)
+      return Names.anala(script) if anala?
+      return "#{Names.month(month, script)}-#{Names.month(skipped_month, script)}" if nhanla?
 
-      Names.roman_month(month)
+      Names.month(month, script)
     end
 
-    def month_name_devanagari
-      return Names::ANALA_DEVANAGARI if anala?
-      return "#{Names.devanagari_month(month)}-#{Names.devanagari_month(skipped_month)}" if nhanla?
+    def month_name_devanagari = month_name(script: :devanagari)
+    def month_name_ranjana = month_name(script: :ranjana)
 
-      Names.devanagari_month(month)
+    def skipped_month_name(script: :roman)
+      skipped_month && Names.month(skipped_month, script)
     end
 
-    def skipped_month_name
-      skipped_month && Names.roman_month(skipped_month)
+    def tithi_name(script: :roman)
+      Names.tithi_name(paksha, tithi, script:)
     end
 
-    def tithi_name
-      Names.tithi_name(paksha, tithi)
+    def tithi_name_devanagari = tithi_name(script: :devanagari)
+    def tithi_name_ranjana = tithi_name(script: :ranjana)
+
+    def paksha_name(script: :roman)
+      Names.paksha_name(paksha, script:)
     end
 
-    def tithi_name_devanagari
-      Names.tithi_name(paksha, tithi, script: :devanagari)
-    end
-
-    def paksha_name
-      Names.paksha_name(paksha)
-    end
-
-    def paksha_name_devanagari
-      Names.paksha_name(paksha, script: :devanagari)
-    end
+    def paksha_name_devanagari = paksha_name(script: :devanagari)
+    def paksha_name_ranjana = paksha_name(script: :ranjana)
 
     def to_s(script: :roman)
-      if script == :devanagari
-        "ने.सं. #{Names.devanagari_digits(year)} #{month_name_devanagari} #{paksha_name_devanagari} #{tithi_name_devanagari}"
-      else
+      case script
+      when :roman
         "NS #{year} #{month_name} #{paksha_name} #{tithi_name}"
+      when :devanagari
+        "#{Names::ERA_DEVANAGARI} #{Names.digits(year, :devanagari)} #{month_name(script:)} #{paksha_name(script:)} #{tithi_name(script:)}"
+      when :ranjana
+        "#{Names::ERA_RANJANA} #{Names.digits(year, :ranjana)} #{month_name(script:)} #{paksha_name(script:)} #{tithi_name(script:)}"
+      else
+        fail ArgumentError, "unknown script #{script.inspect}"
       end
     end
 
     def format(pattern)
-      pattern.gsub(/%[YMmNPpTtDw%]/) do |token|
+      pattern.gsub(/%[YMmNPpTtDwRrS%]/) do |token|
         case token
         when "%Y" then year.to_s
         when "%m" then month.to_s
         when "%M" then month_name
         when "%N" then month_name_devanagari
+        when "%R" then month_name_ranjana
         when "%p" then paksha_name
         when "%P" then paksha_name_devanagari
+        when "%r" then paksha_name_ranjana
         when "%t" then tithi.to_s
         when "%T" then tithi_name
         when "%D" then tithi_name_devanagari
+        when "%S" then tithi_name_ranjana
         when "%w" then weekday.to_s
         when "%%" then "%"
         else token
