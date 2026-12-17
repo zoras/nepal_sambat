@@ -25,6 +25,9 @@ date.to_s(script: :ranjana)    # => "𑐣𑐾.𑐳𑑄 𑑑𑑑𑑔𑑗 𑐠𑐶
 ```bash
 nepal-sambat 2026-12-17
 # NS 1147 Thinlā Thwa Aṣṭamī
+
+nepal-sambat --solar 2026-12-17
+# NS 1147 Thinlā 29
 ```
 
 ## What is evaluated
@@ -86,6 +89,16 @@ These are checked in `test/fixtures/golden_dates.json`.
 - Analā: 18 Jul–16 Aug 2023 (NS 1143), then Gunlā; 17 May–15 Jun 2026 (NS 1146), then Tachhalā
 - Nhanlā: 20 Jan 1983 (NS 1103, Sillā skipped), 20 Nov 1963 (NS 1084, Thinlā skipped)
 
+## Solar Nepal Sambat
+
+`NepalSambat::SolarDate` is the fixed administrative calendar. The year starts on 20 October, Chaulā has 29 days, and it has 30 when Gregorian year `NS year + 880` is a leap year. The other lengths are 30 for Kachhalā through Chilā and 31 for Bachhalā through Kaulā. The rules, and where they part from the lunar date, are in [docs/solar.md](docs/solar.md).
+
+```ruby
+solar = NepalSambat::SolarDate.from_gregorian(2026, 12, 17)
+solar.to_s  # => "NS 1147 Thinlā 29"
+solar.day   # => 29
+```
+
 ## Development
 
 The TypeScript, Go, and Python ports live in `typescript/`, `go/`, and `python/`. Each converts a Gregorian civil day at Kathmandu and checks the same `test/fixtures/golden_dates.json`. They stay in this repository so a change to the calendar moves with every port. A separate repository can wait until a port has its own release cycle.
@@ -110,4 +123,4 @@ bundle exec rake release   # tag v0.1.1, push the branch and tag, push the gem
 
 `rake release` refuses a dirty tree, and it needs a git remote plus a RubyGems login (`gem signin`). The gemspec requires multi-factor authentication on the account that pushes. Bump `NepalSambat::VERSION` before each release. RubyGems will not replace a version that was already pushed.
 
-Ruby 3.2 or newer. Solar Nepal Sambat, the fixed-length administrative calendar, is not implemented. Names are returned in Roman transliteration, Devanagari, and Newa.
+Ruby 3.2 or newer. Names are returned in Roman transliteration, Devanagari, and Newa.
