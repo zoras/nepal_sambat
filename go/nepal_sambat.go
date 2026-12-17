@@ -1,7 +1,7 @@
-// Package nepalsambat converts a proleptic Gregorian civil day to the traditional
-// lunar Nepal Sambat date at sunrise over Kaal Bhairab, Kathmandu. It is a port
-// of the nepal_sambat Ruby gem: Meeus solar and lunar theory, Lahiri ayanamsa,
-// and the Vrishchika sankranti year.
+// Package nepalsambat converts a proleptic Gregorian civil day to Nepal Sambat.
+// The lunar date is the tithi at sunrise over Kaal Bhairab, Kathmandu. The solar
+// date is the fixed calendar that begins on 20 October. Both follow the
+// nepal_sambat Ruby gem.
 package nepalsambat
 
 import "math"
@@ -106,6 +106,7 @@ type Date struct {
 	TithiType        int
 	LunarDay         int
 	Weekday          string
+	SkippedMonth     int
 	SkippedMonthName string
 	Anala            bool
 	Nhanla           bool
@@ -129,7 +130,7 @@ func FromGregorian(year, month, day int) Date {
 		Year: today.year, Month: today.month, MonthName: name, MonthType: today.monthType,
 		Paksha: today.paksha, Tithi: today.tithi, TithiName: tithiName(today.paksha, today.tithi),
 		TithiType: kind, LunarDay: today.lunarDay, Weekday: today.weekday,
-		SkippedMonthName: skipped, Anala: today.monthType == 3, Nhanla: today.monthType == 4,
+		SkippedMonth: today.skipped, SkippedMonthName: skipped, Anala: today.monthType == 3, Nhanla: today.monthType == 4,
 	}
 }
 

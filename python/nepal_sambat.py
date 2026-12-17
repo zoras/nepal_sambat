@@ -1,11 +1,13 @@
-"""Astronomical Nepal Sambat at Kathmandu sunrise.
+"""Lunar and solar Nepal Sambat.
 
-A port of the nepal_sambat Ruby gem: Meeus solar and lunar theory, Lahiri
-ayanamsa, and the Vrishchika sankranti year.
+The lunar date is the tithi at Kathmandu sunrise. The solar date counts civil
+days from 20 October. Names are Roman, Devanagari, and Unicode Newa. This is a
+port of the nepal_sambat Ruby gem.
 """
 
 import math
 from dataclasses import dataclass
+from datetime import date, timedelta
 
 J2000 = 2451545.0
 SYNODIC_MONTH = 29.530588861
@@ -104,6 +106,7 @@ class Date:
     tithi_type: int
     lunar_day: int
     weekday: str
+    skipped_month: int | None
     skipped_month_name: str | None
     anala: bool
     nhanla: bool
@@ -136,6 +139,7 @@ def from_gregorian(year, month, day):
         tithi_type=kind,
         lunar_day=today["lunar_day"],
         weekday=today["weekday"],
+        skipped_month=today["skipped"],
         skipped_month_name=skipped,
         anala=today["month_type"] == 3,
         nhanla=today["month_type"] == 4,
@@ -398,3 +402,130 @@ def _ns_year(sidereal_end, ending_new_moon_tt):
     sankranti_tt = ending_new_moon_tt - (traveled / 360.0) * SIDEREAL_YEAR
     year, _, _ = _civil(_tt_to_ut(sankranti_tt))
     return year - 879
+
+
+MONTHS_DEVANAGARI = (
+    "कछला", "थिंला", "पोहेला", "सिल्ला", "चिल्ला", "चौला",
+    "बछला", "तछला", "दिल्ला", "गुंला", "ञला", "कौला",
+)
+MONTHS_RANJANA = (
+    "𑐎𑐕𑐮𑐵", "𑐠𑐶𑑄𑐮𑐵", "𑐥𑑂𑐰𑑃𑐴𑐾𑐮𑐵", "𑐳𑐶𑐮𑐵", "𑐔𑐶𑐮𑐵", "𑐔𑑁𑐮𑐵",
+    "𑐧𑐕𑐮𑐵", "𑐟𑐕𑐮𑐵", "𑐡𑐶𑐮𑐵", "𑐐𑐸𑑄𑐮𑐵", "𑐫𑑄𑐮𑐵", "𑐎𑑁𑐮𑐵",
+)
+TITHIS_DEVANAGARI = (
+    "पारु", "द्वितीया", "तृतीया", "चतुर्थी", "पञ्चमी", "षष्ठी", "सप्तमी",
+    "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी",
+)
+TITHIS_RANJANA = (
+    "𑐥𑐵𑐬𑐸", "𑐡𑑂𑐰𑐶𑐟𑐷𑐫𑐵", "𑐟𑐺𑐟𑐷𑐫𑐵", "𑐔𑐟𑐸𑐬𑑂𑐠𑐷", "𑐥𑐘𑑂𑐔𑐩𑐷", "𑐲𑐲𑑂𑐛𑐷", "𑐳𑐥𑑂𑐟𑐩𑐷",
+    "𑐀𑐲𑑂𑐚𑐩𑐷", "𑐣𑐰𑐩𑐷", "𑐡𑐱𑐩𑐷", "𑐊𑐎𑐵𑐡𑐱𑐷", "𑐡𑑂𑐰𑐵𑐡𑐱𑐷", "𑐟𑑂𑐬𑐫𑑀𑐡𑐱𑐷", "𑐔𑐟𑐸𑐬𑑂𑐡𑐱𑐷",
+)
+_SCRIPTS = {
+    "anala": ("Analā", "अनला", "𑐀𑐣𑐮𑐵"),
+    "punhi": ("Punhi", "पुन्हि", "𑐥𑐸𑐣𑑂𑐴𑐶"),
+    "amai": ("Āmai", "आमै", "𑐁𑐩𑐿"),
+    "thwa": ("Thwa", "थ्व", "𑐠𑑂𑐰𑑅"),
+    "ga": ("Gā", "गा", "𑐐𑐵𑑅"),
+}
+_ERAS = {"devanagari": "ने.सं.", "ranjana": "𑐣𑐾.𑐳𑑄"}
+_DIGITS = {"devanagari": "०१२३४५६७८९", "ranjana": "𑑐𑑑𑑒𑑓𑑔𑑕𑑖𑑗𑑘𑑙"}
+_SOLAR_LENGTHS = (30, 30, 30, 30, 30, 29, 31, 31, 31, 31, 31, 31)
+
+
+class UnknownDate(Exception):
+    pass
+
+
+def _pick(script, roman, devanagari, ranjana):
+    if script == "roman":
+        return roman
+    if script == "devanagari":
+        return devanagari
+    if script == "ranjana":
+        return ranjana
+    raise ValueError(f"unknown script {script!r}")
+
+
+def _indexed_name(index, script, roman, devanagari, ranjana):
+    names = _pick(script, roman, devanagari, ranjana)
+    return names[index - 1]
+
+
+def _month_label(month, month_type, skipped_month, script):
+    if month_type == 3:
+        return _pick(script, *_SCRIPTS["anala"])
+    if month_type == 4:
+        return f"{_indexed_name(month, script, MONTHS, MONTHS_DEVANAGARI, MONTHS_RANJANA)}-{_indexed_name(skipped_month, script, MONTHS, MONTHS_DEVANAGARI, MONTHS_RANJANA)}"
+    return _indexed_name(month, script, MONTHS, MONTHS_DEVANAGARI, MONTHS_RANJANA)
+
+
+def _script_digits(value, script):
+    return str(value).translate(str.maketrans("0123456789", _DIGITS[script]))
+
+
+def lunar_text(value, script="roman"):
+    month = _month_label(value.month, value.month_type, value.skipped_month, script)
+    paksha = _pick(script, *_SCRIPTS[value.paksha])
+    if value.tithi == 15:
+        tithi = _pick(script, *_SCRIPTS["punhi" if value.paksha == "thwa" else "amai"])
+    else:
+        tithi = _indexed_name(value.tithi, script, TITHIS, TITHIS_DEVANAGARI, TITHIS_RANJANA)
+    if script == "roman":
+        return f"NS {value.year} {month} {paksha} {tithi}"
+    return f"{_ERAS[script]} {_script_digits(value.year, script)} {month} {paksha} {tithi}"
+
+
+def _gregorian_leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+def solar_leap(year):
+    return _gregorian_leap(year + 880)
+
+
+def solar_month_length(year, month):
+    if not isinstance(month, int) or not 1 <= month <= 12:
+        raise ValueError("month must be 1..12")
+    length = _SOLAR_LENGTHS[month - 1]
+    return length + 1 if month == 6 and solar_leap(year) else length
+
+
+@dataclass(frozen=True)
+class SolarDate:
+    gregorian: date
+    year: int
+    month: int
+    day: int
+
+    @property
+    def weekday(self):
+        return WEEKDAYS[(self.gregorian.weekday() + 1) % 7]
+
+    def text(self, script="roman"):
+        name = _indexed_name(self.month, script, MONTHS, MONTHS_DEVANAGARI, MONTHS_RANJANA)
+        if script == "roman":
+            return f"NS {self.year} {name} {self.day}"
+        return f"{_ERAS[script]} {_script_digits(self.year, script)} {name} {_script_digits(self.day, script)}"
+
+
+def solar_from_gregorian(year, month, day):
+    civil = date(year, month, day)
+    ns_year = civil.year - 879 if (civil.month > 10 or (civil.month == 10 and civil.day >= 20)) else civil.year - 880
+    offset = (civil - date(ns_year + 879, 10, 20)).days
+    for index in range(12):
+        ns_month = index + 1
+        length = solar_month_length(ns_year, ns_month)
+        if offset < length:
+            return SolarDate(civil, ns_year, ns_month, offset + 1)
+        offset -= length
+    raise RuntimeError(f"solar year {ns_year} does not contain {civil}")
+
+
+def solar_from_parts(year, month, day):
+    if not isinstance(month, int) or not 1 <= month <= 12:
+        raise ValueError("month must be 1..12")
+    length = solar_month_length(year, month)
+    if not isinstance(day, int) or not 1 <= day <= length:
+        raise UnknownDate(f"no solar Nepal Sambat date {year}-{month}-{day}")
+    offset = sum(solar_month_length(year, index) for index in range(1, month)) + day - 1
+    return SolarDate(date(year + 879, 10, 20) + timedelta(days=offset), year, month, day)

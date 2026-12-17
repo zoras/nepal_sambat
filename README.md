@@ -101,7 +101,7 @@ solar.day   # => 29
 
 ## Development
 
-The TypeScript, Go, and Python ports live in `typescript/`, `go/`, and `python/`. Each converts a Gregorian civil day at Kathmandu and checks the same `test/fixtures/golden_dates.json`. They stay in this repository so a change to the calendar moves with every port. A separate repository can wait until a port has its own release cycle.
+The TypeScript, Go, and Python ports live in `typescript/`, `go/`, and `python/`. Each converts a Gregorian civil day to the lunar date at Kathmandu and to the solar date, and renders Roman, Devanagari, and Newa names. The lunar conversion checks `test/fixtures/golden_dates.json`. The ports stay in this repository so a change to the calendar moves with every port. A separate repository can wait until a port has its own release cycle.
 
 ```bash
 bundle install

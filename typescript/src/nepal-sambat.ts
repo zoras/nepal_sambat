@@ -1,3 +1,5 @@
+import { lunarText, type Script } from "./names.ts"
+
 // Port of lib/nepal_sambat. Angles are degrees. Solar and lunar series take
 // Terrestrial Time Julian Days. Meeus, Astronomical Algorithms, 2nd ed.
 
@@ -84,6 +86,8 @@ const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "frida
 
 const KATHMANDU = { latitude: 27.7172, longitude: 85.324, elevation: 1400, utcOffset: 5.75 }
 
+export type { Script }
+
 export type NepalSambatDate = {
   year: number
   month: number
@@ -95,6 +99,7 @@ export type NepalSambatDate = {
   tithiType: number
   lunarDay: number
   weekday: string
+  skippedMonth: number | null
   skippedMonthName: string | null
   anala: boolean
   nhanla: boolean
@@ -421,8 +426,13 @@ export function fromGregorian(year: number, month: number, day: number): NepalSa
     tithiType: type,
     lunarDay: today.lunarDay,
     weekday: today.weekday ?? "sunday",
+    skippedMonth: today.skipped,
     skippedMonthName: today.skipped == null ? null : romanMonth(today.skipped),
     anala: today.monthType === 3,
     nhanla: today.monthType === 4,
   }
+}
+
+export function format(date: NepalSambatDate, script: Script = "roman"): string {
+  return lunarText(date, script)
 }

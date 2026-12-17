@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Astronomical Nepal Sambat. A port of the nepal_sambat Ruby gem.",
   "scripts": {
-    "test": "node --experimental-strip-types --test test/golden.test.ts"
+    "test": "node --experimental-strip-types --test test/*.test.ts"
   }
 }
