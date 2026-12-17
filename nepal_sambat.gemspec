@@ -10,6 +10,7 @@ Gem::Specification.new do |spec|
   spec.description = "Converts Gregorian civil days to traditional lunar Nepal Sambat dates from Meeus solar and lunar theory, evaluated at Kathmandu sunrise."
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2"
+  spec.metadata["rubygems_mfa_required"] = "true"
   spec.files = Dir["lib/**/*.rb", "exe/*", "LICENSE", "README.md"]
   spec.bindir = "exe"
   spec.executables = ["nepal-sambat"]

@@ -88,4 +88,16 @@ bundle install
 bundle exec rake test
 ```
 
+## Releasing
+
+Publishing uses Bundler's gem tasks. There is no project-specific release script.
+
+```bash
+bundle exec rake build     # pkg/nepal_sambat-0.1.0.gem
+bundle exec rake install   # build and install into the local Ruby
+bundle exec rake release   # tag v0.1.0, push the branch and tag, push the gem
+```
+
+`rake release` refuses a dirty tree, and it needs a git remote plus a RubyGems login (`gem signin`). The gemspec requires multi-factor authentication on the account that pushes. Bump `NepalSambat::VERSION` before each release. RubyGems will not replace a version that was already pushed.
+
 Ruby 3.2 or newer. Solar Nepal Sambat, the fixed-length administrative calendar, is not implemented.
