@@ -113,14 +113,19 @@ python3 -m unittest discover -s python
 
 ## Releasing
 
-Publishing uses Bundler's gem tasks. There is no project-specific release script.
+Bundler's gem tasks publish the version already written in `lib/nepal_sambat/version.rb`. `rake version:bump` writes the next SemVer number into that file and into `Gemfile.lock`: `patch` increments the last number, `minor` increments the middle number and resets the patch to 0, and `major` increments the first number and resets the rest to 0. With no argument, the level is `patch`.
 
 ```bash
-bundle exec rake build     # pkg/nepal_sambat-0.1.1.gem
-bundle exec rake install   # build and install into the local Ruby
-bundle exec rake release   # tag v0.1.1, push the branch and tag, push the gem
+bundle exec rake version:bump          # 0.1.1 -> 0.1.2
+bundle exec rake 'version:bump[minor]' # 0.1.1 -> 0.2.0
+bundle exec rake 'version:bump[major]' # 0.1.1 -> 1.0.0
+bundle exec rake build                 # pkg/nepal_sambat-<version>.gem
+bundle exec rake install               # build and install into the local Ruby
+bundle exec rake release               # tag v<version>, push the branch and tag, push the gem
 ```
 
-`rake release` refuses a dirty tree, and it needs a git remote plus a RubyGems login (`gem signin`). The gemspec requires multi-factor authentication on the account that pushes. Bump `NepalSambat::VERSION` before each release. RubyGems will not replace a version that was already pushed.
+Quote the task in zsh so the brackets are not a glob. Commit the version change before releasing.
+
+`rake release` refuses a dirty tree. It needs a git remote and a RubyGems login (`gem signin`). The gemspec requires multi-factor authentication on the account that pushes. It tags `v` plus the current version. When that tag already exists, the task skips the tag and the git push, and still tries to push the gem. RubyGems will not replace a version that was already pushed, so each release needs a new version.
 
 Ruby 3.2 or newer. Names are returned in Roman transliteration, Devanagari, and Newa.
