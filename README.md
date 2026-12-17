@@ -2,6 +2,8 @@
 
 Astronomical Nepal Sambat (नेपाल संवत्) for any proleptic Gregorian civil day. The traditional lunar calendar is computed from Jean Meeus’s solar and lunar theory. There is no lookup table and no runtime dependency.
 
+Source and homepage: <https://github.com/zoras/nepal_sambat>. Published at <https://rubygems.org/gems/nepal_sambat>.
+
 ```ruby
 require "nepal_sambat"
 
@@ -52,7 +54,7 @@ Month names come from the Lahiri sidereal longitude of the Sun at the new moons 
 
 `analā?` and `nhanlā?` are the same predicates. During Analā, `month_name` is `"Analā"`. During Nhanlā it joins the two solar months, and `skipped_month_name` names the one that has no new moon of its own.
 
-The year is the Gregorian year of the sidereal Vrishchika sankranti (Lahiri 210°) that opened the year, minus 879. Ranjitkar’s printed Kali Yuga formula (equation 6.14) does not reproduce the anchors: for 17 December 2026 it yields about 1150 rather than 1147. The sankranti rule yields 1147 and the Mha Pūjā dates below.
+The year is the Gregorian year of the sidereal Vrishchika sankranti (Lahiri 210°) that opened the year, minus 879. For 17 December 2026 that is 1147. Equation 6.14, the printed Kali Yuga formula, evaluates to 1149 on that date. The tithi ceiling, that year formula, and the reading of 24 October 879 are set out in [docs/formulas.md](docs/formulas.md). A day-by-day check against nepalsambat.app is in [docs/comparison.md](docs/comparison.md).
 
 New moons are the roots of Moon longitude − Sun longitude, iterated with the same theory as the tithi. ΔT (TT − UT) uses the Espenak & Meeus polynomials, so dates far from J2000 stay in Terrestrial Time.
 
@@ -100,4 +102,4 @@ bundle exec rake release   # tag v0.1.0, push the branch and tag, push the gem
 
 `rake release` refuses a dirty tree, and it needs a git remote plus a RubyGems login (`gem signin`). The gemspec requires multi-factor authentication on the account that pushes. Bump `NepalSambat::VERSION` before each release. RubyGems will not replace a version that was already pushed.
 
-Ruby 3.2 or newer. Solar Nepal Sambat, the fixed-length administrative calendar, is not implemented.
+Ruby 3.2 or newer. Solar Nepal Sambat, the fixed-length administrative calendar, is not implemented. Names are returned in Roman transliteration and Devanagari. Newar script (Ranjana) is not implemented.
