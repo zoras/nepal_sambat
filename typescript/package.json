@@ -1,0 +1,10 @@
+{
+  "name": "nepal-sambat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astronomical Nepal Sambat. A port of the nepal_sambat Ruby gem.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/golden.test.ts"
+  }
+}
