@@ -1,0 +1,25 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "nepal_sambat"
+
+def main(argv)
+  if argv[0] == "--help" || argv[0] == "-h"
+    warn "usage: nepal-sambat [YYYY-MM-DD]"
+    return 0
+  end
+
+  gregorian = if argv[0]
+    ::Date.iso8601(argv[0])
+  else
+    offset = NepalSambat::Location.kathmandu.utc_offset_seconds
+    ::Time.now.getlocal(offset).to_date
+  end
+  puts NepalSambat::Date.from_gregorian(gregorian)
+  0
+rescue ArgumentError
+  warn "error: required YYYY-MM-DD date format"
+  1
+end
+
+exit main(ARGV) if $PROGRAM_NAME == __FILE__

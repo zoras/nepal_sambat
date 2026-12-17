@@ -1,0 +1,194 @@
+[
+  {
+    "gregorian": "2026-12-17",
+    "year": 1147,
+    "month": 2,
+    "month_name": "Thinlā",
+    "month_type": 0,
+    "paksha": "thwa",
+    "tithi": 8,
+    "tithi_name": "Aṣṭamī",
+    "weekday": "thursday"
+  },
+  {
+    "gregorian": "2026-12-05",
+    "year": 1147,
+    "month": 1,
+    "month_name": "Kachhalā",
+    "month_type": 0,
+    "paksha": "ga",
+    "tithi": 12,
+    "tithi_name": "Dvādaśī"
+  },
+  {
+    "gregorian": "2024-02-02",
+    "year": 1144,
+    "month": 3,
+    "month_name": "Pohelā",
+    "month_type": 0,
+    "paksha": "ga",
+    "tithi": 7,
+    "tithi_name": "Saptamī"
+  },
+  {
+    "gregorian": "2023-11-13",
+    "year": 1143,
+    "month": 12,
+    "month_name": "Kaulā",
+    "paksha": "ga",
+    "tithi": 15,
+    "tithi_name": "Āmai"
+  },
+  {
+    "gregorian": "2023-11-14",
+    "year": 1144,
+    "month": 1,
+    "month_name": "Kachhalā",
+    "paksha": "thwa",
+    "tithi": 1,
+    "tithi_name": "Pāru"
+  },
+  {
+    "gregorian": "2024-11-01",
+    "year": 1144,
+    "month": 12,
+    "month_name": "Kaulā",
+    "paksha": "ga",
+    "tithi": 15,
+    "tithi_name": "Āmai"
+  },
+  {
+    "gregorian": "2024-11-02",
+    "year": 1145,
+    "month": 1,
+    "month_name": "Kachhalā",
+    "paksha": "thwa",
+    "tithi": 1,
+    "tithi_name": "Pāru"
+  },
+  {
+    "gregorian": "2025-10-21",
+    "year": 1145,
+    "month": 12,
+    "month_name": "Kaulā",
+    "paksha": "ga",
+    "tithi": 15,
+    "tithi_name": "Āmai"
+  },
+  {
+    "gregorian": "2025-10-22",
+    "year": 1146,
+    "month": 1,
+    "month_name": "Kachhalā",
+    "paksha": "thwa",
+    "tithi": 1,
+    "tithi_name": "Pāru"
+  },
+  {
+    "gregorian": "2026-11-09",
+    "year": 1146,
+    "month": 12,
+    "month_name": "Kaulā",
+    "paksha": "ga",
+    "tithi": 15,
+    "tithi_name": "Āmai"
+  },
+  {
+    "gregorian": "2026-11-10",
+    "year": 1147,
+    "month": 1,
+    "month_name": "Kachhalā",
+    "paksha": "thwa",
+    "tithi": 1,
+    "tithi_name": "Pāru"
+  },
+  {
+    "gregorian": "2023-07-17",
+    "year": 1143,
+    "month_name": "Dillā",
+    "month_type": 0,
+    "anala": false
+  },
+  {
+    "gregorian": "2023-07-18",
+    "year": 1143,
+    "month": 10,
+    "month_name": "Analā",
+    "month_type": 3,
+    "paksha": "thwa",
+    "tithi": 1,
+    "tithi_name": "Pāru",
+    "anala": true
+  },
+  {
+    "gregorian": "2023-08-16",
+    "year": 1143,
+    "month_name": "Analā",
+    "month_type": 3,
+    "paksha": "ga",
+    "tithi": 15,
+    "tithi_name": "Āmai",
+    "anala": true
+  },
+  {
+    "gregorian": "2023-08-17",
+    "year": 1143,
+    "month_name": "Gunlā",
+    "month_type": 0,
+    "anala": false
+  },
+  {
+    "gregorian": "2026-05-17",
+    "year": 1146,
+    "month_name": "Analā",
+    "month_type": 3,
+    "anala": true
+  },
+  {
+    "gregorian": "2026-06-15",
+    "year": 1146,
+    "month_name": "Analā",
+    "month_type": 3,
+    "paksha": "ga",
+    "tithi": 15,
+    "tithi_name": "Āmai",
+    "anala": true
+  },
+  {
+    "gregorian": "2026-06-16",
+    "year": 1146,
+    "month": 8,
+    "month_name": "Tachhalā",
+    "month_type": 0,
+    "paksha": "thwa",
+    "tithi": 2,
+    "tithi_name": "Dvitīyā",
+    "tithi_type": 9,
+    "anala": false
+  },
+  {
+    "gregorian": "1983-01-20",
+    "year": 1103,
+    "month_name": "Pohelā-Sillā",
+    "month_type": 4,
+    "nhanla": true,
+    "skipped_month_name": "Sillā"
+  },
+  {
+    "gregorian": "1963-11-20",
+    "year": 1084,
+    "month_name": "Kachhalā-Thinlā",
+    "month_type": 4,
+    "nhanla": true,
+    "skipped_month_name": "Thinlā"
+  },
+  {
+    "gregorian": "0879-10-24",
+    "year": 0,
+    "month": 1,
+    "month_name": "Kachhalā",
+    "paksha": "thwa",
+    "tithi": 1,
+    "tithi_name": "Pāru"
+  }
+]
