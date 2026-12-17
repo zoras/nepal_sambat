@@ -3,3 +3,5 @@ vendor/
 pkg/
 *.gem
 .firecrawl/
+__pycache__/
+*.pyc
